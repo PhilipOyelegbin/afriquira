@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afriquira | Research Generator</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe7;
+        --bg-alt: #efe6d7;
+        --panel: rgba(255, 255, 255, 0.82);
+        --panel-border: rgba(33, 24, 16, 0.12);
+        --text: #1d160f;
+        --muted: #6a5b4a;
+        --accent: #9a4f2a;
+        --accent-dark: #7e3f21;
+        --success: #246b52;
+        --shadow: 0 24px 80px rgba(41, 27, 16, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(154, 79, 42, 0.18),
+            transparent 34%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(36, 107, 82, 0.16),
+            transparent 28%
+          ),
+          linear-gradient(135deg, var(--bg), var(--bg-alt));
+      }
+
+      .shell {
+        position: relative;
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 56px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--panel-border);
+        background: var(--panel);
+        backdrop-filter: blur(18px);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .intro {
+        padding: 36px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(154, 79, 42, 0.12);
+        color: var(--accent-dark);
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(2.8rem, 5vw, 5.2rem);
+        line-height: 0.96;
+        letter-spacing: -0.05em;
+      }
+
+      .lede {
+        max-width: 44rem;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .stat {
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(33, 24, 16, 0.08);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.2rem;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .form-panel {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .form-title {
+        margin: 0;
+        font-size: 1.4rem;
+        letter-spacing: -0.03em;
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      input,
+      select,
+      button,
+      a.button {
+        font: inherit;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(33, 24, 16, 0.14);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--text);
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: rgba(154, 79, 42, 0.7);
+        box-shadow: 0 0 0 4px rgba(154, 79, 42, 0.14);
+      }
+
+      .actions {
+        display: grid;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 16px;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+        cursor: pointer;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        box-shadow: 0 14px 30px rgba(154, 79, 42, 0.22);
+      }
+
+      .button-primary:disabled {
+        cursor: not-allowed;
+        opacity: 0.68;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .button-secondary {
+        color: var(--success);
+        background: rgba(36, 107, 82, 0.09);
+        border: 1px solid rgba(36, 107, 82, 0.16);
+        pointer-events: none;
+        opacity: 0.55;
+      }
+
+      .button-secondary.is-ready {
+        pointer-events: auto;
+        opacity: 1;
+      }
+
+      .status {
+        min-height: 24px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .status.error {
+        color: #a1362e;
+      }
+
+      .status.success {
+        color: var(--success);
+      }
+
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .footer-note {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .intro,
+        .form-panel {
+          padding: 24px;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <article class="panel intro">
+          <div class="eyebrow">Afriquira research engine</div>
+          <h1>Generate a research PDF, then download it instantly.</h1>
+          <p class="lede">
+            Enter a topic and a country code. The app will send your request to
+            the agent route, build the research report, and turn the returned
+            document link into a download button.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>1 request</strong>
+              <span>Submit the research topic</span>
+            </div>
+            <div class="stat">
+              <strong>1 PDF</strong>
+              <span>Generated from the agent output</span>
+            </div>
+            <div class="stat">
+              <strong>1 click</strong>
+              <span>Download the finished file</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel form-panel">
+          <h2 class="form-title">Research request</h2>
+          <form id="research-form">
+            <label>
+              Topic
+              <input
+                id="topic"
+                name="topic"
+                type="text"
+                placeholder="e.g. Yoruba cultural preservation in modern Nigeria"
+                required
+              />
+            </label>
+
+            <label>
+              Country code
+              <input
+                id="countryCode"
+                name="countryCode"
+                type="text"
+                placeholder="e.g. ng"
+                maxlength="2"
+                minlength="2"
+                required
+              />
+            </label>
+
+            <div class="actions">
+              <button
+                class="button button-primary"
+                id="submit-btn"
+                type="submit"
+              >
+                Generate PDF
+              </button>
+              <a
+                class="button button-secondary"
+                id="download-btn"
+                href="#"
+                aria-disabled="true"
+              >
+                Download generated PDF
+              </a>
+            </div>
+          </form>
+
+          <div class="status" id="status" aria-live="polite"></div>
+          <p class="hint">
+            The download button stays inactive until the agent returns a PDF
+            link.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("research-form");
+      const submitBtn = document.getElementById("submit-btn");
+      const downloadBtn = document.getElementById("download-btn");
+      const statusEl = document.getElementById("status");
+      const topicInput = document.getElementById("topic");
+      const countryCodeInput = document.getElementById("countryCode");
+
+      const setStatus = (message, type = "") => {
+        statusEl.textContent = message;
+        statusEl.className = `status ${type}`.trim();
+      };
+
+      const resetDownloadButton = () => {
+        downloadBtn.href = "#";
+        downloadBtn.classList.remove("is-ready");
+        downloadBtn.setAttribute("aria-disabled", "true");
+      };
+
+      resetDownloadButton();
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        resetDownloadButton();
+        setStatus("Generating your research PDF...");
+        submitBtn.disabled = true;
+
+        const payload = {
+          topic: topicInput.value.trim(),
+          countryCode: countryCodeInput.value.trim().toLowerCase(),
+        };
+
+        try {
+          const response = await fetch("/agent", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data?.error || data?.message || "Request failed");
+          }
+
+          if (!data?.docLink) {
+            throw new Error("The agent did not return a download link.");
+          }
+
+          downloadBtn.href = data.docLink;
+          downloadBtn.classList.add("is-ready");
+          downloadBtn.setAttribute("aria-disabled", "false");
+          setStatus(
+            "PDF generated. Use the download button to fetch the file.",
+            "success",
+          );
+        } catch (error) {
+          setStatus(error.message || "Something went wrong.", "error");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
